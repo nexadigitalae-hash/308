@@ -61,16 +61,16 @@ export const Route = createFileRoute("/")({
           name: "منصة تجاوب",
           alternateName: "تجاوب",
           inLanguage: "ar",
-          url: "https://Tajawebuae.com",
+          url: "https://Tajawob-uae.com",
         },
 
         {
           "@context": "https://schema.org",
           "@type": "Organization",
           name: "منصة تجاوب",
-          url: "https://Tajawebuae.com",
-          logo: "https://Tajawebuae.comlogo.png",
-          image: "https://Tajawebuae.comlogo.png",
+          url: "https://Tajawob-uae.com",
+          logo: "https://Tajawob-uae.comlogo.png",
+          image: "https://Tajawob-uae.comlogo.png",
         },
 
         {
@@ -81,7 +81,7 @@ export const Route = createFileRoute("/")({
           provider: {
             "@type": "Organization",
             name: "منصة تجاوب",
-            url: "https://Tajawebuae.com",
+            url: "https://Tajawob-uae.com",
           },
           areaServed: {
             "@type": "Country",

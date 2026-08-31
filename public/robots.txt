@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 
 # رابط خريطة الموقع الرسمية
-Sitemap: https://Tajawebuae.comsitemap.xml
+Sitemap: https://Tajawob-uae.comsitemap.xml

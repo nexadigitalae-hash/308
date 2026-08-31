@@ -2,7 +2,7 @@
 import type { ReactNode } from "react";
 
 // الدومين الأساسي للموقع - استخدمه نفسه في جميع ملفات SEO
-const SITE_URL = "https://tajawebuae.com";
+const SITE_URL = "https://Tajawob-uae.com";
 const DEFAULT_OG_IMAGE = `${SITE_URL}/og-image.jpg`;
 
 interface SeoProps {
