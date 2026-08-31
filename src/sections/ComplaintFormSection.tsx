@@ -14,7 +14,7 @@ export function ComplaintFormSection() {
             النموذج الموحد
           </span>
           <h2 className="mt-2 text-3xl font-extrabold md:text-4xl text-slate-950">
-            قدّم شكواك التجارية الآن
+            قدّم شكواك الآن
           </h2>
           <p className="mt-3 text-base text-slate-700 leading-relaxed font-medium">
             يرجى تعبئة النموذج بدقة. سيتم توثيق الشكوى ومعالجتها وفق الأنظمة واللوائح الخاصة بتجاوب.
