@@ -27,16 +27,16 @@ export function HeroSection({ onPrimaryClick }: HeroSectionProps) {
           alt="خلفية منصة تجاوب"
           className="h-full w-full object-cover object-center"
         />
-        
+
         {/* تغشية سوداء ناعمة بنسبة 60% لإبراز النصوص الفاتحة بالكامل */}
         <div className="absolute inset-0 bg-black/60 backdrop-blur-[1px]" />
-        
+
         {/* تدرج عمودي يضمن وضوح المركز ويدمج أسفل الهيرو بسلاسة مع خلفية الموقع */}
         <div className="absolute inset-0 bg-gradient-to-t from-background via-black/40 to-black/30" />
       </div>
 
       <div className="container-page relative z-10 max-w-5xl mx-auto px-4 text-center">
-        
+
         {/* صورة اللوجو مع تحسين الأحجام والتمركز */}
         <motion.div
           initial={{ opacity: 0, scale: 0.95, y: 15 }}
@@ -51,6 +51,16 @@ export function HeroSection({ onPrimaryClick }: HeroSectionProps) {
           />
         </motion.div>
 
+        {/* العنوان المطلوب ضافته تحت النص */}
+        <motion.h1
+          initial={{ opacity: 0, y: 15 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5, delay: 0.25 }}
+          className="mt-4 text-3xl font-bold leading-tight text-white sm:text-4xl md:text-5xl drop-shadow-md"
+        >
+          رفع شكوى في الإمارات بسهولة
+        </motion.h1>
+
         {/* النص الوصفي مع تباين عالي */}
         <motion.p
           initial={{ opacity: 0, y: 15 }}
@@ -60,6 +70,7 @@ export function HeroSection({ onPrimaryClick }: HeroSectionProps) {
         >
           منصة رقمية لتقديم شكاوى المستهلكين وملاحظاتهم بسهولة، مع تنظيم بيانات الشكوى وتسهيل متابعة الطلب من مكان واحد.
         </motion.p>
+
 
         {/* الأزرار CTA */}
         <motion.div
@@ -74,7 +85,7 @@ export function HeroSection({ onPrimaryClick }: HeroSectionProps) {
             className="group relative inline-flex items-center justify-center gap-3 w-full sm:w-auto rounded-xl bg-[#709a63] px-8 py-4 text-base font-bold text-white shadow-xl transition-all duration-200 hover:bg-[#5f8d52] active:scale-[0.98]"
           >
             <FileCheck2 className="h-5 w-5 text-[#E6CA85]" />
-            <span>تقديم شكوى الآن</span>
+            <span>رفع شكوى الآن</span>
             <ArrowLeft className="h-4 w-4 transition-transform group-hover:-translate-x-1" />
           </a>
 

@@ -1,7 +1,8 @@
+
 import type { ReactNode } from "react";
 
-// قم بتحديث رابط الموقع الجديد هنا
-const SITE_URL = "https://uae-complaits.com/";
+// الدومين الأساسي للموقع - استخدمه نفسه في جميع ملفات SEO
+const SITE_URL = "https://tajawebuae.com";
 const DEFAULT_OG_IMAGE = `${SITE_URL}/og-image.jpg`;
 
 interface SeoProps {
@@ -25,51 +26,153 @@ export function buildHead({
   jsonLd,
   breadcrumbs,
 }: SeoProps) {
-  const fullUrl = `${SITE_URL}${path.startsWith("/") ? path : `/${path}`}`;
-  
+  const normalizedPath = path.startsWith("/") ? path : `/${path}`;
+
+  const fullUrl =
+    normalizedPath === "/"
+      ? SITE_URL
+      : `${SITE_URL}${normalizedPath}`;
+
   const ogImage = image
-    ? (image.startsWith("http") ? image : `${SITE_URL}${image.startsWith("/") ? image : `/${image}`}`)
+    ? image.startsWith("http")
+      ? image
+      : `${SITE_URL}${image.startsWith("/") ? image : `/${image}`}`
     : DEFAULT_OG_IMAGE;
 
   const meta: Array<Record<string, string>> = [
-    { title },
-    { name: "description", content: description },
-    
-    // Open Graph Tags
-    { property: "og:title", content: title },
-    { property: "og:description", content: description },
-    { property: "og:type", content: type },
-    { property: "og:url", content: fullUrl },
-    { property: "og:image", content: ogImage },
-    // قم بتغيير اسم الموقع الجديد هنا
-    { property: "og:site_name", content: "اسم موقعك الجديد" },
+    // Basic SEO
+    {
+      title,
+    },
 
-    // Twitter / X Tags
-    { name: "twitter:card", content: "summary_large_image" },
-    { name: "twitter:title", content: title },
-    { name: "twitter:description", content: description },
-    { name: "twitter:image", content: ogImage },
+    {
+      name: "description",
+      content: description,
+    },
+
+    // Robots
+    {
+      name: "robots",
+      content: noindex
+        ? "noindex, nofollow"
+        : "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+    },
+
+    // Open Graph
+    {
+      property: "og:title",
+      content: title,
+    },
+
+    {
+      property: "og:description",
+      content: description,
+    },
+
+    {
+      property: "og:type",
+      content: type,
+    },
+
+    {
+      property: "og:url",
+      content: fullUrl,
+    },
+
+    {
+      property: "og:image",
+      content: ogImage,
+    },
+
+    {
+      property: "og:image:alt",
+      content: "منصة تجاوب - رفع شكوى في الإمارات",
+    },
+
+    {
+      property: "og:site_name",
+      content: "منصة تجاوب",
+    },
+
+    {
+      property: "og:locale",
+      content: "ar_AE",
+    },
+
+    // Twitter / X
+    {
+      name: "twitter:card",
+      content: "summary_large_image",
+    },
+
+    {
+      name: "twitter:title",
+      content: title,
+    },
+
+    {
+      name: "twitter:description",
+      content: description,
+    },
+
+    {
+      name: "twitter:image",
+      content: ogImage,
+    },
+
+    {
+      name: "twitter:image:alt",
+      content: "منصة تجاوب - رفع شكوى في الإمارات",
+    },
+
+    {
+      name: "twitter:url",
+      content: fullUrl,
+    },
   ];
-
-  if (noindex) {
-    meta.push({ name: "robots", content: "noindex, nofollow" });
-  }
 
   const links: Array<Record<string, string>> = [
-    { rel: "canonical", href: fullUrl },
-    { rel: "preconnect", href: "https://fonts.googleapis.com" },
-    { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
-    { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" }
+    // Canonical
+    {
+      rel: "canonical",
+      href: fullUrl,
+    },
+
+    // Performance
+    {
+      rel: "preconnect",
+      href: "https://fonts.googleapis.com",
+    },
+
+    {
+      rel: "preconnect",
+      href: "https://fonts.gstatic.com",
+      crossOrigin: "anonymous",
+    },
+
+    {
+      rel: "stylesheet",
+      href: "https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap",
+    },
   ];
 
-  const scripts: Array<{ type: string; children: string }> = [];
+  const scripts: Array<{
+    type: string;
+    children: string;
+  }> = [];
+
   const schemas: Array<Record<string, unknown>> = [];
 
+  // Custom JSON-LD schemas
   if (jsonLd) {
-    if (Array.isArray(jsonLd)) schemas.push(...jsonLd);
-    else schemas.push(jsonLd);
+    if (Array.isArray(jsonLd)) {
+      schemas.push(...jsonLd);
+    } else {
+      schemas.push(jsonLd);
+    }
   }
 
+  // Breadcrumb Schema
   if (breadcrumbs && breadcrumbs.length) {
     schemas.push({
       "@context": "https://schema.org",
@@ -78,16 +181,25 @@ export function buildHead({
         "@type": "ListItem",
         position: i + 1,
         name: b.name,
-        item: `${SITE_URL}${b.path.startsWith("/") ? b.path : `/${b.path}`}`,
+        item: `${SITE_URL}${b.path.startsWith("/") ? b.path : `/${b.path}`
+          }`,
       })),
     });
   }
 
-  for (const s of schemas) {
-    scripts.push({ type: "application/ld+json", children: JSON.stringify(s) });
+  // Convert JSON-LD schemas to script tags
+  for (const schema of schemas) {
+    scripts.push({
+      type: "application/ld+json",
+      children: JSON.stringify(schema),
+    });
   }
 
-  return { meta, links, scripts };
+  return {
+    meta,
+    links,
+    scripts,
+  };
 }
 
 export function PageHeader({
@@ -102,21 +214,33 @@ export function PageHeader({
   children?: ReactNode;
 }) {
   return (
-    <section className="gradient-hero border-b border-border">
+    <section
+      className="gradient-hero border-b border-border"
+      aria-labelledby="page-title"
+    >
       <div className="container-page py-16 md:py-20">
         {eyebrow && (
           <span className="inline-block rounded-full bg-accent/20 px-3 py-1 text-xs font-semibold text-primary">
             {eyebrow}
           </span>
         )}
-        <h1 className="mt-4 text-3xl font-bold tracking-tight text-foreground md:text-5xl">{title}</h1>
+
+        <h1
+          id="page-title"
+          className="mt-4 text-3xl font-bold tracking-tight text-foreground md:text-5xl"
+        >
+          {title}
+        </h1>
+
         {description && (
           <p className="mt-4 max-w-2xl text-base leading-8 text-muted-foreground md:text-lg">
             {description}
           </p>
         )}
+
         {children}
       </div>
     </section>
   );
 }
+
